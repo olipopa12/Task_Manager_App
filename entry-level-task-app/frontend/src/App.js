@@ -1,29 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import TaskList from './components/TaskList';
 import TaskForm from './components/TaskForm';
+import { fetchTasks, createTask } from './services/taskService';
 
 
 function App() {
   const [tasks, setTasks] = useState([]);
-  const API = 'http://localhost:8080/tasks'; //the API URL
 
-
+  //use taskService in order to fetch all tasks
   useEffect(() => {
-    fetch(API)
-      .then(res => res.json())
+    fetchTasks()
       .then(data => setTasks(data))
       .catch(err => console.error('Failed to fetch tasks', err));
   }, []);
 
 
+  //use taskService in order to crete a new task
   const addTask = async (task) => {
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(task),
-    });
-    const newTask = await res.json();
-    setTasks(prev => [...prev, newTask]);
+    try {
+      const newTask = await createTask(task);
+      setTasks(prev => [...prev, newTask]);
+    } catch (err) {
+      console.error('Failed to create task', err);
+    }
   };
 
 
