@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @RestController
 @RequestMapping("/tasks")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3000")  //where the frontend is running
 public class TaskController {
 
     private final List<Task> tasks = new ArrayList<>();
@@ -17,13 +17,13 @@ public class TaskController {
 
 
 
-    //endpoint for getting the tasks
+    //endpoint for getting the tasks list
     @GetMapping
     public List<Task> getTasks() {
         return tasks;
     }
 
-    //endpoint for creating a task
+    //endpoint for creating a new task
     @PostMapping
     public Task addTask(@RequestBody Task task) {
         task.setId(counter.incrementAndGet());

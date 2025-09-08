@@ -1,17 +1,17 @@
 ## Entry-Level Task App
 
-Simple full‑stack Task Manager with a React frontend and a Spring Boot backend. You can add tasks and view the list; data is held in memory during runtime (via a simple list) and resets on restart.
+Simple full‑stack Task Manager with a React frontend and a Spring Boot backend. User can add tasks and view the list of tasks. Data is held in memory during runtime and resets on restart.
 
 ### Tech stack
-- **Frontend**: React (Create React App)
+- **Frontend**: React Framework
 - **Backend**: Spring Boot 3, Java 17
-- **Database**: In‑memory (H2 configured; not currently used for persistence)
+- **Database**: In‑memory H2 database configured
 
 ---
 
 ## Quick start
 
-Run backend and frontend in two terminals.
+Run backend in and frontend in two terminals.
 
 Terminal A (backend):
 ```bash
@@ -34,9 +34,10 @@ Frontend runs at `http://localhost:3000` and talks to the backend at `http://loc
 
 ### Prerequisites
 - Java 17+
-- Maven (or use the included wrapper `mvnw`/`mvnw.cmd`)
+- Maven
 
-### Run (dev)
+### Run
+
 ```bash
 cd backend
 ./mvnw spring-boot:run   # Windows: .\mvnw.cmd spring-boot:run
@@ -45,7 +46,7 @@ cd backend
 ### Notable endpoints
 - `GET /tasks` — list all tasks
 - `POST /tasks` — create a task, JSON body: `{ "title": string, "description": string }`
-- H2 console (enabled): `http://localhost:8080/h2-console` (in‑memory DB)
+
 
 ### Notes
 - CORS is allowed for `http://localhost:3000` in `TaskController`.
@@ -58,7 +59,7 @@ cd backend
 ### Prerequisites
 - Node.js 18+ and npm
 
-### Run (dev)
+### Run 
 ```bash
 cd frontend
 npm install
@@ -69,19 +70,11 @@ Open `http://localhost:3000`.
 ### API base URL
 The API URL is currently hardcoded in `frontend/src/App.js` as `http://localhost:8080/tasks`. If you change the backend port or deploy, update this constant (or refactor to use an env var like `REACT_APP_API_URL`).
 
-### Production build
-```bash
-cd frontend
-npm run build
-```
-This produces a static build in `frontend/build/`. (Not currently wired to be served by the backend.)
-
----
 
 ## Project structure
 ```
 backend/   # Spring Boot app
-frontend/  # React app (CRA)
+frontend/  # React app
 ```
 
 ## Troubleshooting

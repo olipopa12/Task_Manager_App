@@ -1,26 +1,22 @@
 import React from 'react';
 
-//shows the list of tasks
+//shows the list of tasks, if no tasks found in the database then "No tasks yet" message will show
 export default function TaskList({ tasks }) {
     if (!tasks || tasks.length === 0) return (
-        <div className="alert alert-secondary" role="alert">No tasks yet.</div>
+        <div className="text-body-secondary">No tasks yet.</div>
     );
 
 
     return (
-        <div className="row g-3">
+        <ul className="list-group list-group-flush">
             {tasks.map(t => (
-                <div className="col-12" key={t.id}>
-                    <div className="card shadow-sm">
-                        <div className="card-body">
-                            <h5 className="card-title mb-1">{t.title}</h5>
-                            {t.description && (
-                                <p className="card-text text-body-secondary mb-0">{t.description}</p>
-                            )}
-                        </div>
-                    </div>
-                </div>
+                <li className="list-group-item" key={t.id}>
+                    <h6 className="mb-1">{t.title}</h6>
+                    {t.description && (
+                        <div className="text-body-secondary">{t.description}</div>
+                    )}
+                </li>
             ))}
-        </div>
+        </ul>
     );
 }
