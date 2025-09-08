@@ -11,7 +11,6 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:3000")  //where the frontend is running
 public class TaskController {
 
-
     private final TaskService taskService;
 
     public TaskController(TaskService taskService) {
